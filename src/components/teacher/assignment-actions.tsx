@@ -29,7 +29,7 @@ export function AssignmentActions({
       body: JSON.stringify({ title: next.trim() }),
     });
     setBusy(false);
-    if (!r.ok) return alert("Não consegui renomear.");
+    if (!r.ok) return alert("Nêo consegui renomear.");
     router.refresh();
   }
 
@@ -44,14 +44,14 @@ export function AssignmentActions({
       body: JSON.stringify({ prompt: next.trim() }),
     });
     setBusy(false);
-    if (!r.ok) return alert("Não consegui salvar.");
+    if (!r.ok) return alert("Nêo consegui salvar.");
     router.refresh();
   }
 
   async function destroy() {
     if (
       !window.confirm(
-        `Apagar a tarefa "${currentTitle}"? Os trabalhos dos alunos serão perdidos.`,
+        `Apagar a tarefa "${currentTitle}"? Os trabalhos dos alunos serêo perdidos.`,
       )
     )
       return;
@@ -61,7 +61,7 @@ export function AssignmentActions({
       credentials: "include",
     });
     setBusy(false);
-    if (!r.ok) return alert("Não consegui apagar.");
+    if (!r.ok) return alert("Nêo consegui apagar.");
     router.push(`/teacher/classes/${classId}`);
     router.refresh();
   }

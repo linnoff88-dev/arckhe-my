@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   if (!schoolId) {
     const { data: school } = await supabase
       .from("schools")
-      .insert({ name: "Andaime — Escola Padrão" })
+      .insert({ name: "Andaime — Escola Padrêo" })
       .select("id")
       .single();
     schoolId = school?.id ?? null;

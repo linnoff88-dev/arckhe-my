@@ -83,7 +83,7 @@ export default async function TeacherAssignmentPage({
         <p className="body-serif italic text-[0.85rem] text-[var(--ink-faint)] mt-1">
           tipo: {assignment.lesson_type === "junior_books"
             ? "Andaime Junior · Book"
-            : "Redação dissertativa"}
+            : "Redaçêo dissertativa"}
         </p>
         {assignment.lesson_type === "junior_books" && (
           <Link

@@ -2,13 +2,13 @@
 
 **Data:** 2026-05-06
 **Autor:** Nei Maldaner
-**Status:** aprovado para implementação (decisões delegadas ao agente)
+**Status:** aprovado para implementaçêo (decisões delegadas ao agente)
 
 ---
 
-## 1. Visão
+## 1. Visêo
 
-**Andaime** é uma plataforma web de IA educacional que funciona como **tutor socrático** e **andaime pedagógico**. A IA não entrega respostas prontas: ela trabalha sobre a produção inicial do aluno, faz perguntas orientadoras, identifica lacunas e devolve a responsabilidade cognitiva ao estudante. O objetivo é evitar a "ilusão de competência" causada por chatbots comuns e transformar a IA em ferramenta de pensamento, não de cópia.
+**Andaime** é uma plataforma web de IA educacional que funciona como **tutor socrático** e **andaime pedagógico**. A IA nêo entrega respostas prontas: ela trabalha sobre a produçêo inicial do aluno, faz perguntas orientadoras, identifica lacunas e devolve a responsabilidade cognitiva ao estudante. O objetivo é evitar a "ilusêo de competência" causada por chatbots comuns e transformar a IA em ferramenta de pensamento, nêo de cópia.
 
 ## 2. Problema
 
@@ -16,22 +16,22 @@ Estudos recentes mostram que o uso direto de chatbots melhora o desempenho imedi
 
 ## 3. Público-alvo (piloto)
 
-- **Aluno:** Ensino Médio, disciplina de Redação.
-- **Professor:** docente de Redação que cria tarefas, acompanha progresso e relatórios.
-- **Instituição:** escola privada ou pública com 1-3 turmas no piloto.
+- **Aluno:** Ensino Médio, disciplina de Redaçêo.
+- **Professor:** docente de Redaçêo que cria tarefas, acompanha progresso e relatórios.
+- **Instituiçêo:** escola privada ou pública com 1-3 turmas no piloto.
 
-Após validação, expansão para outras disciplinas (História, Filosofia, Biologia) e outros níveis (Fundamental II, Superior).
+Após validaçêo, expansêo para outras disciplinas (História, Filosofia, Biologia) e outros níveis (Fundamental II, Superior).
 
-## 4. Princípios pedagógicos (não-negociáveis)
+## 4. Princípios pedagógicos (nêo-negociáveis)
 
 1. A IA nunca entrega resposta completa de imediato.
 2. A IA sempre pede tentativa inicial antes de qualquer ajuda.
-3. A IA opera **sobre** a produção do aluno, não no lugar dela.
-4. A IA faz perguntas orientadoras, não apenas explica.
+3. A IA opera **sobre** a produçêo do aluno, nêo no lugar dela.
+4. A IA faz perguntas orientadoras, nêo apenas explica.
 5. A IA identifica lacunas, contradições e erros — sem corrigir tudo automaticamente.
-6. A IA estimula metacognição ("Como você chegou a essa conclusão?").
+6. A IA estimula metacogniçêo ("Como você chegou a essa conclusêo?").
 7. A IA adapta o nível de ajuda à dificuldade do aluno.
-8. O sistema registra o **processo**, não só o resultado.
+8. O sistema registra o **processo**, nêo só o resultado.
 9. Professor acompanha o desenvolvimento do raciocínio.
 10. Sistema incentiva autonomia progressiva (menos ajuda da IA ao longo do tempo).
 
@@ -41,14 +41,14 @@ Após validação, expansão para outras disciplinas (História, Filosofia, Biol
 |---|---|---|
 | Front + API | **Next.js 15 (App Router, TypeScript)** | SSR, streaming de tokens, API routes integradas |
 | UI | **Tailwind CSS + shadcn/ui** | Acelera dev, componentes acessíveis, customizável |
-| Streaming IA | **Vercel AI SDK** | Streaming pronto, integração nativa com Claude |
+| Streaming IA | **Vercel AI SDK** | Streaming pronto, integraçêo nativa com Claude |
 | BD + Auth | **Supabase (Postgres + Auth + RLS)** | RLS isola turmas; auth pronta (email + Google) |
 | Storage | **Supabase Storage** | Anexos de tarefas, materiais |
-| LLM | **Claude Sonnet 4.6** com prompt caching | Melhor relação custo/qualidade para tutoria; cache reduz custo do system prompt longo |
+| LLM | **Claude Sonnet 4.6** com prompt caching | Melhor relaçêo custo/qualidade para tutoria; cache reduz custo do system prompt longo |
 | Deploy | **Vercel** (front+API) + **Supabase Cloud** | Free tier viável no piloto |
 | Observabilidade | **Vercel Analytics** + logs estruturados em tabela `event_log` | Auditoria pedagógica + métricas de produto |
 | Idioma | **pt-BR** | Mercado-alvo |
-| Testes | **Vitest** (unit) + **Playwright** (e2e dos fluxos críticos) | Padrão do ecossistema Next.js |
+| Testes | **Vitest** (unit) + **Playwright** (e2e dos fluxos críticos) | Padrêo do ecossistema Next.js |
 
 ## 6. Modelo de domínio
 
@@ -60,7 +60,7 @@ School (1) ─< Class (N) ─< Enrollment >─ User
 Class (1) ─< Assignment (N) ─< Attempt (1 por aluno) ─< Turn (N)
                                   │                       │
                                   ├ initial_response       ├ author: student | ai
-                                  ├ revisions[]            ├ kind: tentativa | pergunta | pista | feedback | revisão
+                                  ├ revisions[]            ├ kind: tentativa | pergunta | pista | feedback | revisêo
                                   ├ final_response         └ content
                                   ├ transfer_task_response
                                   └ autonomy_score
@@ -87,18 +87,18 @@ Class (1) ─< Assignment (N) ─< Attempt (1 por aluno) ─< Turn (N)
 
 1. **Login** (Supabase Auth: email + Google).
 2. **Dashboard** mostra turmas e tarefas pendentes.
-3. **Abrir tarefa** → tela bloqueia interação com IA até o aluno escrever uma tentativa inicial (mínimo de N caracteres, configurável pelo professor).
+3. **Abrir tarefa** → tela bloqueia interaçêo com IA até o aluno escrever uma tentativa inicial (mínimo de N caracteres, configurável pelo professor).
 4. **Submeter tentativa inicial** → IA analisa e responde com perguntas socráticas / pistas graduais (streaming).
 5. **Revisar** → aluno reescreve. IA compara versões e mostra "o que evoluiu / o que ainda falta".
-6. **Final** → aluno submete versão final.
-7. **Tarefa de transferência** (sem IA) → aluno responde uma variação do problema sem acesso ao chatbot, para validar aprendizagem real.
-8. **Relatório pessoal** → aluno vê seu próprio score de autonomia, evolução, pontos fortes/fracos.
+6. **Final** → aluno submete versêo final.
+7. **Tarefa de transferência** (sem IA) → aluno responde uma variaçêo do problema sem acesso ao chatbot, para validar aprendizagem real.
+8. **Relatório pessoal** → aluno vê seu próprio score de autonomia, evoluçêo, pontos fortes/fracos.
 
 ### 7.2. Professor
 
 1. **Login**.
 2. **Criar turma** → recebe código de convite para alunos.
-3. **Criar tarefa**: enunciado, critérios de avaliação, regras de andaime (nº máximo de pistas, exigir justificativa, mínimo de caracteres na tentativa inicial).
+3. **Criar tarefa**: enunciado, critérios de avaliaçêo, regras de andaime (nº máximo de pistas, exigir justificativa, mínimo de caracteres na tentativa inicial).
 4. **Dashboard da turma**: progresso por aluno, status das tarefas, alertas.
 5. **Detalhe do aluno**: trilha completa de revisões, score de autonomia, pontos a trabalhar.
 6. **Alertas automáticos**: aluno com sinais de "cópia de resposta pronta" (heurística textual + comportamento).
@@ -108,27 +108,27 @@ Class (1) ─< Assignment (N) ─< Attempt (1 por aluno) ─< Turn (N)
 
 ### 8.1. System prompt blindado
 Prompt extenso (cacheado) com:
-- Princípios pedagógicos não-negociáveis.
+- Princípios pedagógicos nêo-negociáveis.
 - Regras de comportamento (nunca dar resposta direta, sempre devolver pergunta).
 - Exemplos few-shot de boas e más respostas.
-- Diretriz de adaptação ao nível do aluno.
+- Diretriz de adaptaçêo ao nível do aluno.
 
-### 8.2. Classificador de intenção (pré-geração)
+### 8.2. Classificador de intençêo (pré-geraçêo)
 Antes de chamar o modelo principal, um classificador rápido (Claude Haiku 4.5 ou regex+heurística) detecta padrões como:
 - "me dá a resposta"
 - "qual é a resposta correta"
 - "responde isso pra mim"
 
-→ Resposta padronizada pedindo tentativa inicial, sem custo da geração principal.
+→ Resposta padronizada pedindo tentativa inicial, sem custo da geraçêo principal.
 
-### 8.3. Validador pós-geração
-Segundo prompt (Haiku) avalia se a resposta da IA contém solução completa pronta para copiar. Se sim, regenera com instrução reforçada. Limite: 2 tentativas, depois fallback para "Posso te ajudar a chegar lá. Compartilhe o que você já pensou."
+### 8.3. Validador pós-geraçêo
+Segundo prompt (Haiku) avalia se a resposta da IA contém soluçêo completa pronta para copiar. Se sim, regenera com instruçêo reforçada. Limite: 2 tentativas, depois fallback para "Posso te ajudar a chegar lá. Compartilhe o que você já pensou."
 
 ### 8.4. Limite de pistas
-Por tarefa, professor define `max_hints`. Após esgotar, aluno pode submeter como está (com nota de autonomia) ou pedir extensão ao professor.
+Por tarefa, professor define `max_hints`. Após esgotar, aluno pode submeter como está (com nota de autonomia) ou pedir extensêo ao professor.
 
 ### 8.5. Logging integral
-Todas as interações ficam em `turns` + `event_log`. Auditoria pedagógica, não vigilância — o aluno sabe que está sendo registrado e o professor só vê dados pedagogicamente úteis.
+Todas as interações ficam em `turns` + `event_log`. Auditoria pedagógica, nêo vigilância — o aluno sabe que está sendo registrado e o professor só vê dados pedagogicamente úteis.
 
 ## 9. Cálculo do score de autonomia
 
@@ -148,13 +148,13 @@ Pesos default: w1=0.3, w2=0.3, w3=0.3, w4=0.1. Configurável pelo professor.
 |---|---|
 | 1 | Setup completo (Next.js, Supabase, schema, auth, RLS, layout base, design system) |
 | 2 | Fluxo aluno: login → dashboard → tarefa → tentativa inicial bloqueante |
-| 3 | Integração Claude (system prompt, streaming, classificador de intenção, validador) |
-| 4 | Revisões, comparação inicial→final, score de autonomia v1 |
+| 3 | Integraçêo Claude (system prompt, streaming, classificador de intençêo, validador) |
+| 4 | Revisões, comparaçêo inicial→final, score de autonomia v1 |
 | 5 | Painel professor: criar turma, criar tarefa, convidar alunos por código |
 | 6 | Dashboard professor: progresso por aluno, detalhe de raciocínio, alertas |
 | 7 | Tarefa de transferência sem IA + relatório de aprendizagem (aluno e professor) |
-| 8 | Polimento, onboarding, landing page, deploy produção, smoke test |
-| 9-10 | Piloto com 1 turma real (30 alunos), instrumentação, ajustes |
+| 8 | Polimento, onboarding, landing page, deploy produçêo, smoke test |
+| 9-10 | Piloto com 1 turma real (30 alunos), instrumentaçêo, ajustes |
 
 ## 11. Custos estimados (piloto, 1 turma, 30 alunos)
 
@@ -179,31 +179,31 @@ Em escala (1.000 alunos ativos): ~$300-500/mês de IA + $25 Supabase Pro + Verce
 
 ## 13. Riscos e mitigações
 
-| Risco | Mitigação |
+| Risco | Mitigaçêo |
 |---|---|
-| Aluno burla guardrails pedindo resposta de outras formas | Validador pós-geração + log de tentativas suspeitas |
+| Aluno burla guardrails pedindo resposta de outras formas | Validador pós-geraçêo + log de tentativas suspeitas |
 | Custo de LLM explode em escala | Prompt caching agressivo + Haiku para classificador/validador |
 | Professor acha trabalhoso configurar | Templates prontos de tarefa por disciplina |
-| Aluno não engaja por achar "chato" | Gamificação leve do score de autonomia + feedback positivo da IA |
+| Aluno nêo engaja por achar "chato" | Gamificaçêo leve do score de autonomia + feedback positivo da IA |
 | Privacidade/LGPD | RLS estrita, dados pedagógicos só ao professor da turma, opt-in claro |
-| IA dá resposta pronta apesar dos guardrails | Validador + revisão amostral pelo professor |
+| IA dá resposta pronta apesar dos guardrails | Validador + revisêo amostral pelo professor |
 
 ## 14. Fora de escopo (MVP)
 
-- Multi-tenant por escola com isolamento de schema (uma escola por enquanto, separação por `school_id`).
+- Multi-tenant por escola com isolamento de schema (uma escola por enquanto, separaçêo por `school_id`).
 - App mobile nativo (web responsivo basta).
 - Integrações com LMS (Google Classroom, Moodle) — fase 2.
-- Geração automática de tarefas pela IA — fase 2.
+- Geraçêo automática de tarefas pela IA — fase 2.
 - Análise por voz / áudio — fase 3.
 - Pagamentos / billing automatizado — venda B2B manual no piloto.
 
 ## 15. Próximos passos
 
-1. Gerar plano de implementação detalhado (writing-plans).
+1. Gerar plano de implementaçêo detalhado (writing-plans).
 2. Scaffold do projeto Next.js + Supabase.
 3. Implementar Fase 1 do roadmap (setup + base).
-4. Iterar fases seguintes com checkpoints de validação.
+4. Iterar fases seguintes com checkpoints de validaçêo.
 
 ---
 
-**Aprovação:** delegada ao agente pelo usuário ("decida tudo... avaliaremos um por um... faça a implementação").
+**Aprovaçêo:** delegada ao agente pelo usuário ("decida tudo... avaliaremos um por um... faça a implementaçêo").

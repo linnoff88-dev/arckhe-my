@@ -99,7 +99,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <RoleCard
               current={role}
               value="parent"
-              title="Pai / Mãe"
+              title="Pai / Mêe"
               hint="crio tarefas pros filhos em casa"
               onPick={setRole}
             />

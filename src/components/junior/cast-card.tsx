@@ -67,7 +67,7 @@ export function CastCard({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={imageSrc}
-              alt={item.name ?? "ilustração"}
+              alt={item.name ?? "ilustraçêo"}
               className="absolute inset-[18px] object-cover w-[calc(100%-36px)] h-[calc(100%-36px)] rounded-[2px]"
             />
           ) : (

@@ -69,7 +69,7 @@ export function Workspace({ attemptId = null }: { attemptId?: string | null } = 
   if (bootError) {
     return (
       <div className="max-w-2xl mx-auto px-6 py-16 body-serif text-[var(--crimson)]">
-        Não consegui abrir seu livro: {bootError}
+        Nêo consegui abrir seu livro: {bootError}
       </div>
     );
   }

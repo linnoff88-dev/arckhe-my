@@ -1,40 +1,40 @@
 # Slice 6 — Junior dentro do classroom
 
 **Data:** 2026-05-08
-**Versão alvo:** v1.7.0
+**Versêo alvo:** v1.7.0
 **Estado:** approved, pronto pra executar
 
 ## Contexto
 
 A Andaime tem dois sistemas que viviam em paralelo até v1.6.0:
 
-1. **Classroom** (Phase 1, migrações 0001/0002): tabelas `users`, `schools`, `classes`, `enrollments`, `assignments`, `attempts`, `turns`, `event_log`, RLS completa, páginas `/dashboard`, `/teacher/...`, `/student/...`. Pensado pro vertical original — **redação dissertativa com chat tutorial**.
+1. **Classroom** (Phase 1, migrações 0001/0002): tabelas `users`, `schools`, `classes`, `enrollments`, `assignments`, `attempts`, `turns`, `event_log`, RLS completa, páginas `/dashboard`, `/teacher/...`, `/student/...`. Pensado pro vertical original — **redaçêo dissertativa com chat tutorial**.
 
-2. **Junior** (Slices 1–5, migrações 0005/0006/0007/0008): livro anônimo via cookie, workspace 5 atos (Personagens → Objetos → Cenários → Cenas → Filme), publicação no mural global. Anônimo, isolado do classroom.
+2. **Junior** (Slices 1–5, migrações 0005/0006/0007/0008): livro anônimo via cookie, workspace 5 atos (Personagens → Objetos → Cenários → Cenas → Filme), publicaçêo no mural global. Anônimo, isolado do classroom.
 
 A pedra de toque dessa fatia é **unificar** os dois sob o classroom existente, sem reescrever. Junior vira um *tipo de aula* que professores podem atribuir a turmas; o livro do aluno fica amarrado a uma `attempt`; mural fica scoped por aula.
 
 ## Princípios que regem o design
 
-- **Não reinventar o classroom.** Tudo que já existe (turmas, enrollments, RLS) é fonte da verdade.
-- **`lesson_type` como discriminator** em `assignments`. Hoje todas as assignments são implicitamente "essay"; o novo campo permite Junior, e abre porta pros próximos verticais (manim/math, etc.) sem nova tabela por tipo.
+- **Nêo reinventar o classroom.** Tudo que já existe (turmas, enrollments, RLS) é fonte da verdade.
+- **`lesson_type` como discriminator** em `assignments`. Hoje todas as assignments sêo implicitamente "essay"; o novo campo permite Junior, e abre porta pros próximos verticais (manim/math, etc.) sem nova tabela por tipo.
 - **Anônimo continua vivendo.** `/junior` solto via cookie permanece — útil pra dev, demo, kids sem conta. Apenas o caminho autenticado-em-aula é novo.
-- **Mirror principle aplicado:** professor vê o trabalho do aluno (publicado ou não) porque o ato de criar é parte do aprendizado. Mural global compartilhado é só quando aluno publica explicitamente.
-- **Sem nova autenticação.** Slice 6 usa o `auth.users` que já existe, RLS via `auth.uid()`.
+- **Mirror principle aplicado:** professor vê o trabalho do aluno (publicado ou nêo) porque o ato de criar é parte do aprendizado. Mural global compartilhado é só quando aluno publica explicitamente.
+- **Sem nova autenticaçêo.** Slice 6 usa o `auth.users` que já existe, RLS via `auth.uid()`.
 
 ## Decisões cravadas
 
-| Decisão | Escolhido | Por quê |
+| Decisêo | Escolhido | Por quê |
 |---|---|---|
 | Discriminator de tipo de aula | `assignments.lesson_type text` | Simples, retrocompatível, escalável pros próximos verticais |
-| Modelo de Junior anônimo | Mantido em paralelo (cookie) | Dev/demo, sem regressão |
+| Modelo de Junior anônimo | Mantido em paralelo (cookie) | Dev/demo, sem regressêo |
 | Vínculo book ↔ attempt | `junior_books.attempt_id` UNIQUE FK | 1 attempt = 1 book |
-| Visibilidade do professor | Vê todas attempts da aula, publicadas ou não | Acompanhamento pedagógico |
+| Visibilidade do professor | Vê todas attempts da aula, publicadas ou nêo | Acompanhamento pedagógico |
 | Mural per-assignment | Sim — `/aulas/[id]/mural` | Cada aula é um contexto fechado |
 | Mural global anônimo | Mantido em `/mural` | Demo/onboarding |
 | Briefing do assignment Junior | Opcional, usa `assignments.prompt` | Reuso do schema existente |
 
-## Schema (migração 0009)
+## Schema (migraçêo 0009)
 
 ```sql
 -- Discriminator de tipo de aula. Existing assignments default 'essay'.
@@ -52,7 +52,7 @@ create unique index junior_books_attempt_unique
   where attempt_id is not null;
 ```
 
-RLS: as Junior tables continuam OFF (acessadas via service-role pelas API routes). Autorização acontece na camada de aplicação ao validar `attempt → student_id == auth.uid()`.
+RLS: as Junior tables continuam OFF (acessadas via service-role pelas API routes). Autorizaçêo acontece na camada de aplicaçêo ao validar `attempt → student_id == auth.uid()`.
 
 ## Backend
 
@@ -78,12 +78,12 @@ export async function resolveBook(req: Request): Promise<JuniorBook>;
 
 ### API routes
 
-Todas as rotas `/api/junior/*` que hoje usam `getOrCreateBook()` ou `getBookOrNull()` passam por `resolveBook(req)`. Single change point — não duplica rotas.
+Todas as rotas `/api/junior/*` que hoje usam `getOrCreateBook()` ou `getBookOrNull()` passam por `resolveBook(req)`. Single change point — nêo duplica rotas.
 
 **`POST /api/assignment/create`** ganha campo `lessonType` (zod enum `["essay", "junior_books"]`, default `"essay"`). Quando `junior_books`, os campos `criteria`, `maxHints`, `minInitialChars` viram opcionais.
 
 **`POST /api/attempt/start`** quando `assignment.lesson_type === 'junior_books'`:
-- Pula validação de `min_initial_chars`
+- Pula validaçêo de `min_initial_chars`
 - Aceita `initial` vazio (ou ausente) — o "início" do trabalho Junior é o primeiro personagem criado
 - Cria a junior_book ligada via `getOrCreateBookForAttempt(attempt.id)`
 
@@ -91,12 +91,12 @@ Todas as rotas `/api/junior/*` que hoje usam `getOrCreateBook()` ou `getBookOrNu
 
 ### RLS reuse
 
-Não cria nova policy. RLS existente cobre:
+Nêo cria nova policy. RLS existente cobre:
 - assignment teacher-all + student-read-via-enrollment
 - attempt student-own + teacher-of-class
 - enrollment teacher-all + student-self
 
-Junior tables continuam service-role-only; validação de attempt acontece em `getOrCreateBookForAttempt`.
+Junior tables continuam service-role-only; validaçêo de attempt acontece em `getOrCreateBookForAttempt`.
 
 ## Frontend
 
@@ -133,15 +133,15 @@ Header do `(junior)` layout ganha breadcrumb condicional:
 - modo attempt: "← {nome da turma} / {título da aula}" linkando pro mural da aula
 - modo cookie: continua como está
 
-## Tarefas (ordem de execução)
+## Tarefas (ordem de execuçêo)
 
-1. Migração 0009 + types/database.ts atualizado
+1. Migraçêo 0009 + types/database.ts atualizado
 2. `getOrCreateBookForAttempt` + `resolveBook` em `lib/junior/book.ts`
 3. Refatorar `/api/junior/*` rotas pra usar `resolveBook`
 4. `/api/assignment/create` ganha `lessonType`
 5. `/api/attempt/start` lida com `lesson_type='junior_books'`
 6. `/api/mural` aceita `assignmentId` query param
-7. `<Workspace attemptId>` prop + propagação de `x-attempt-id`
+7. `<Workspace attemptId>` prop + propagaçêo de `x-attempt-id`
 8. `<JuniorAssignmentForm>` + picker em `/teacher/classes/[id]/assignments/new`
 9. Dispatcher em `/student/assignment/[id]`
 10. `/aulas/[id]/mural` (novo)
@@ -153,14 +153,14 @@ Header do `(junior)` layout ganha breadcrumb condicional:
 ## Critérios de sucesso
 
 - Aluno autenticado consegue: login → dashboard → escolhe turma → escolhe aula → faz Junior book amarrado à attempt → publica
-- Professor consegue: login → dashboard → criar turma → criar assignment tipo Junior → ver attempts dos alunos → abrir o livro de cada aluno (publicado ou não)
+- Professor consegue: login → dashboard → criar turma → criar assignment tipo Junior → ver attempts dos alunos → abrir o livro de cada aluno (publicado ou nêo)
 - Mural per-assignment lista só publicações daquela aula; mural público anônimo continua funcionando
-- Caminho anônimo `/junior` continua funcional sem regressão
+- Caminho anônimo `/junior` continua funcional sem regressêo
 - Type-check limpo, dev em :3020 serve as rotas novas
 
-## Não-objetivos (não mexer agora)
+## Nêo-objetivos (nêo mexer agora)
 
-- Aprovação/destaque de trabalhos pelo professor — Slice 8
+- Aprovaçêo/destaque de trabalhos pelo professor — Slice 8
 - Métricas/dashboard pedagógico — Slice 8
 - Importar turma de Google Classroom/CSV — sempre fora do MVP
 - Mudar o vertical de essay (chat tutorial) — coexiste como está
@@ -175,4 +175,4 @@ Header do `(junior)` layout ganha breadcrumb condicional:
 **Slice 7 — Painel do professor pedagógico** (Slice 8 originalmente)
 - Lista trabalhos por aula com filtros de status (in_progress / submitted)
 - Aprovar/destacar publicações
-- Métricas básicas (% que publicou, tempo médio de criação)
+- Métricas básicas (% que publicou, tempo médio de criaçêo)

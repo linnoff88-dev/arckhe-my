@@ -39,13 +39,13 @@ const TEACHER_TEMPLATES: Template[] = [
   {
     key: "literatura",
     emoji: "✍️",
-    label: "Literatura / Redação",
-    hint: "redação dissertativa com tutoria por chat",
-    name: "Redação 9º ano",
+    label: "Literatura / Redaçêo",
+    hint: "redaçêo dissertativa com tutoria por chat",
+    name: "Redaçêo 9º ano",
     starter: {
-      title: "Redação: tecnologia e educação",
+      title: "Redaçêo: tecnologia e educaçêo",
       prompt:
-        "Apresente uma tese sobre o impacto da IA na aprendizagem. Use ao menos um argumento de evidência e contraponha uma objeção.",
+        "Apresente uma tese sobre o impacto da IA na aprendizagem. Use ao menos um argumento de evidência e contraponha uma objeçêo.",
       lessonType: "essay",
     },
   },
@@ -58,7 +58,7 @@ const TEACHER_TEMPLATES: Template[] = [
     starter: {
       title: "Crie um livro sobre o Brasil colonial",
       prompt:
-        "Conte essa história pela visão de uma criança que viveu no período. Crie 1 personagem central, 1 cenário e 3 cenas.",
+        "Conte essa história pela visêo de uma criança que viveu no período. Crie 1 personagem central, 1 cenário e 3 cenas.",
       lessonType: "junior_books",
     },
   },
@@ -89,7 +89,7 @@ const PARENT_TEMPLATES: Template[] = [
   {
     key: "ferias",
     emoji: "☀️",
-    label: "Férias / Verão",
+    label: "Férias / Verêo",
     hint: "atividades pra ocupar a cabeça nas férias",
     name: "Férias 2026",
     starter: {
@@ -102,14 +102,14 @@ const PARENT_TEMPLATES: Template[] = [
   {
     key: "licao",
     emoji: "📖",
-    label: "Lição de casa",
+    label: "Liçêo de casa",
     hint: "tarefas pequenas pra fazer todo dia",
-    name: "Lição de casa",
+    name: "Liçêo de casa",
   },
   {
     key: "irmaos",
     emoji: "👨‍👩‍👧‍👦",
-    label: "Grupo dos irmãos",
+    label: "Grupo dos irmêos",
     hint: "todos os filhos juntos",
     name: "Família",
   },
@@ -259,7 +259,7 @@ export function NewClassForm({ role }: { role: Role }) {
             <p className="body-serif italic text-[0.78rem] text-[var(--ink-faint)] mt-1 leading-snug">
               {picked.starter.lessonType === "junior_books"
                 ? "tipo: Andaime Junior · Book"
-                : "tipo: Redação dissertativa"}
+                : "tipo: Redaçêo dissertativa"}
               . dá pra editar/apagar depois.
             </p>
           </div>

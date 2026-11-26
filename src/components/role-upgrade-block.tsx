@@ -23,7 +23,7 @@ export function RoleUpgradeBlock() {
       });
       const j = await r.json();
       if (!r.ok) {
-        setError(j.error ?? "Não consegui trocar.");
+        setError(j.error ?? "Nêo consegui trocar.");
         return;
       }
       router.refresh();
@@ -38,7 +38,7 @@ export function RoleUpgradeBlock() {
   return (
     <div className="w-full max-w-3xl flex flex-col gap-3 mt-4">
       <p className="body-serif italic text-[0.85rem] text-[var(--ink-faint)] text-center">
-        é professor ou pai/mãe? abra o painel pra criar tarefas:
+        é professor ou pai/mêe? abra o painel pra criar tarefas:
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <UpgradeButton
@@ -50,7 +50,7 @@ export function RoleUpgradeBlock() {
         <UpgradeButton
           onClick={() => become("parent")}
           busy={busy === "parent"}
-          title="virar pai/mãe"
+          title="virar pai/mêe"
           hint="criar grupo da família e mandar tarefas pros filhos"
         />
       </div>

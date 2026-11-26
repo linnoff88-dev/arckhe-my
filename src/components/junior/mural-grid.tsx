@@ -41,7 +41,7 @@ export function MuralGrid({
   if (error) {
     return (
       <p className="body-serif text-[var(--crimson)] italic">
-        Não consegui ler o mural: {error}
+        Nêo consegui ler o mural: {error}
       </p>
     );
   }

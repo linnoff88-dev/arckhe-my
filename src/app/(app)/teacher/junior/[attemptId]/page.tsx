@@ -60,7 +60,7 @@ export default async function TeacherJuniorPage({
           ← voltar
         </Link>
         <p className="text-muted-foreground italic">
-          {studentProfile?.name ?? "esse aluno"} ainda não começou o livro dessa aula.
+          {studentProfile?.name ?? "esse aluno"} ainda nêo começou o livro dessa aula.
         </p>
       </div>
     );

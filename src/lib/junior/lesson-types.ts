@@ -9,8 +9,8 @@ export const LESSON_TYPES = {
   },
   essay: {
     slug: "essay",
-    label: "Redação",
-    tagline: "redação dissertativa com tutoria por chat",
+    label: "Redaçêo",
+    tagline: "redaçêo dissertativa com tutoria por chat",
   },
   math_manim: {
     slug: "math_manim",

@@ -8,8 +8,8 @@ const ANSWER_REQUEST_PATTERNS = [
   /\bs[óo]\s+diz(er)?\b/i,
   /\bme\s+(diz|responde|fala)\b/i,
   /\bfaz\s+(isso|essa|a)\s+(pra\s+mim|por\s+mim)\b/i,
-  /\bescreve?\s+a\s+(resposta|reda[çc][ãa]o|solu[çc][ãa]o)\b/i,
-  /\bn[ãa]o\s+sei\s+nada\b/i,
+  /\bescreve?\s+a\s+(resposta|reda[çc][êa]o|solu[çc][êa]o)\b/i,
+  /\bn[êa]o\s+sei\s+nada\b/i,
   /\bqual\s+(é|e)\s+o\s+certo\b/i,
   /\bme\s+ajuda\s+(escrevendo|fazendo|respondendo)\b/i,
 ];
@@ -25,7 +25,7 @@ export function classifyAnswerRequest(text: string): {
   const trimmed = text.trim();
 
   // Very short messages that look like a give-up: also redirect.
-  if (trimmed.length < 15 && /^(n[ãa]o sei|sei l[áa]|ajuda|socorro|h[mn]+)\b/i.test(trimmed)) {
+  if (trimmed.length < 15 && /^(n[êa]o sei|sei l[áa]|ajuda|socorro|h[mn]+)\b/i.test(trimmed)) {
     return { isAnswerRequest: true, redirect: STANDARD_REDIRECT };
   }
 

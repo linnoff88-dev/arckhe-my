@@ -139,7 +139,7 @@
   <div class="grid g3">
     <div class="card"><h3>📖 Andaime Junior</h3><p>Ateliê de livros ilustrados pra crianças (~10 anos). Personagens, objetos, cenas e capa gerados via <code>flux2-klein</code> self-hosted, publicados no mural da turma e no mural global.</p></div>
     <div class="card"><h3>➗ Andaime Math</h3><p>Tutor socrático de matemática. O aluno envia a tentativa, a IA devolve uma pergunta de retomada — nunca a resposta, mesmo depois de múltiplos erros.</p></div>
-    <div class="card"><h3>🎬 Filmes</h3><p>O storybook do Junior é renderizado server-side em MP4 1080×1920 via Remotion, com narração TTS via <code>inemavox</code> (engine edge).</p></div>
+    <div class="card"><h3>🎬 Filmes</h3><p>O storybook do Junior é renderizado server-side em MP4 1080×1920 via Remotion, com narraçêo TTS via <code>inemavox</code> (engine edge).</p></div>
   </div>
 </div></section>
 
@@ -157,7 +157,7 @@
   </div>
   <div class="grid g3" style="margin-top:24px">
     <div class="card"><h3>Guardrails da IA</h3><p>Pré-classificador por regex bloqueia pedidos de resposta direta; system prompt rígido; pós-validador troca respostas reveladoras por pergunta de recuo; limite de pistas configurável.</p></div>
-    <div class="card"><h3>Logging pedagógico</h3><p>Cada interação vira <code>turns</code> + <code>event_log</code>, dando trilha auditável de como o aluno chegou (ou não) na resposta.</p></div>
+    <div class="card"><h3>Logging pedagógico</h3><p>Cada interaçêo vira <code>turns</code> + <code>event_log</code>, dando trilha auditável de como o aluno chegou (ou nêo) na resposta.</p></div>
     <div class="card"><h3>Mural</h3><p><code>/mural</code> reúne os livros publicados globalmente; <code>/aulas/[id]/mural</code> é o mural público da turma, com acesso via bypass de RLS por service-role.</p></div>
   </div>
 </div></section>
@@ -165,7 +165,7 @@
 <section id="pre"><div class="wrap">
   <span class="chip">Pré-requisitos</span>
   <h2>O que precisa estar no ar</h2>
-  <p class="sub">Stack local: Next.js + Supabase (Postgres/Auth via Docker) + Claude. Geração de imagem e voz são opcionais, self-hosted.</p>
+  <p class="sub">Stack local: Next.js + Supabase (Postgres/Auth via Docker) + Claude. Geraçêo de imagem e voz sêo opcionais, self-hosted.</p>
   <div class="grid g3">
     <div class="card"><h3>Node + pnpm</h3><p>Node 20+ e pnpm 10+.</p><pre><span class="c"># confirmar versões</span>
 <span class="k">node -v && pnpm -v</span></pre></div>
@@ -175,15 +175,15 @@
 <span class="k">ANTHROPIC_API_KEY</span>=<span class="s">sk-ant-...</span></pre></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>inemaimg (opcional, :8000)</h3><p>Geração de imagem via <code>flux2-klein</code> self-hosted, usada pelo Andaime Junior (personagens, objetos, cenas, capa). Sem ele, essa vertical não gera imagens.</p></div>
-    <div class="card"><h3>inemavox (opcional, :8010)</h3><p>TTS + áudio self-hosted, usado na narração dos Filmes (engine edge). Sem ele, o render de MP4 fica sem narração.</p></div>
+    <div class="card"><h3>inemaimg (opcional, :8000)</h3><p>Geraçêo de imagem via <code>flux2-klein</code> self-hosted, usada pelo Andaime Junior (personagens, objetos, cenas, capa). Sem ele, essa vertical nêo gera imagens.</p></div>
+    <div class="card"><h3>inemavox (opcional, :8010)</h3><p>TTS + áudio self-hosted, usado na narraçêo dos Filmes (engine edge). Sem ele, o render de MP4 fica sem narraçêo.</p></div>
   </div>
 </div></section>
 
 <section id="guia"><div class="wrap">
   <span class="chip">Guia de uso · passo a passo</span>
   <h2>Do clone ao dashboard</h2>
-  <p class="sub">Comandos reais, na ordem em que o projeto espera. Portas de Supabase local dedicadas (55321–55329) pra não colidir com outras instâncias.</p>
+  <p class="sub">Comandos reais, na ordem em que o projeto espera. Portas de Supabase local dedicadas (55321–55329) pra nêo colidir com outras instâncias.</p>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Instalar dependências</h3>
@@ -223,14 +223,14 @@
 
   <div class="step"><div class="b">7</div><div>
     <h3>Criar conta e escolher o papel</h3>
-    <p><code>/signup</code> cria conta como <code>student</code> por padrão. Professor se promove automaticamente ao criar a primeira turma em <code>/teacher/classes/new</code>; pai/mãe faz self-upgrade via <code>/api/auth/become</code>.</p>
+    <p><code>/signup</code> cria conta como <code>student</code> por padrêo. Professor se promove automaticamente ao criar a primeira turma em <code>/teacher/classes/new</code>; pai/mêe faz self-upgrade via <code>/api/auth/become</code>.</p>
 <pre><span class="c"># aluno entra numa turma existente com o código da turma</span>
 <span class="k">/student/join</span>  <span class="c"># código no formato ANDA-XXXX</span></pre>
   </div></div>
 
   <div class="step"><div class="b">8</div><div>
     <h3>Rodar os testes e o build</h3>
-    <p>Vitest para unit, typecheck e lint antes de qualquer PR; build de produção antes de deploy.</p>
+    <p>Vitest para unit, typecheck e lint antes de qualquer PR; build de produçêo antes de deploy.</p>
 <pre><span class="k">pnpm test</span>          <span class="c"># unit (Vitest)</span>
 <span class="k">pnpm tsc --noEmit</span>  <span class="c"># typecheck</span>
 <span class="k">pnpm lint</span>
@@ -250,7 +250,7 @@
           <li>Abre a tarefa em <code>/student/assignment/[id]</code></li>
           <li>Cria personagens, depois objetos, depois cenas (via <code>flux2-klein</code>)</li>
           <li>Publica o livro no mural da turma (<code>/aulas/[id]/mural</code>)</li>
-          <li>Opcional: gera o filme do storybook (Remotion + narração TTS)</li>
+          <li>Opcional: gera o filme do storybook (Remotion + narraçêo TTS)</li>
         </ol>
       </div>
       <figcaption>Rota: <code>/student/assignment/[id]</code> → workspace Junior → mural</figcaption>
@@ -261,7 +261,7 @@
         <ol>
           <li>Envia uma tentativa em texto livre no <code>&lt;MathWorkspace&gt;</code></li>
           <li><code>POST /api/math/answer</code> chama Claude com o problema, critério e histórico</li>
-          <li>Validação dura bloqueia qualquer "a resposta é…"; a IA devolve uma pergunta de retomada</li>
+          <li>Validaçêo dura bloqueia qualquer "a resposta é…"; a IA devolve uma pergunta de retomada</li>
           <li>Professor vê a trilha completa em <code>/teacher/attempts/[id]</code></li>
         </ol>
       </div>
@@ -273,12 +273,12 @@
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Próximos passos (v1.16.0)</h2>
-  <p class="sub">Direto da seção "Próximos passos" do README do projeto.</p>
-  <div class="phase"><div class="tag">Math</div><div class="d"><strong>Animação Manim real</strong><span>A vertical Math ainda não tem animação — só o diálogo socrático em texto.</span></div></div>
-  <div class="phase"><div class="tag">Realtime</div><div class="d"><strong>Substituir polling por <code>supabase.channel()</code></strong><span>A publication da migração 0014 já está ativa para chat e notificações; falta trocar o polling pela subscription.</span></div></div>
+  <p class="sub">Direto da seçêo "Próximos passos" do README do projeto.</p>
+  <div class="phase"><div class="tag">Math</div><div class="d"><strong>Animaçêo Manim real</strong><span>A vertical Math ainda nêo tem animaçêo — só o diálogo socrático em texto.</span></div></div>
+  <div class="phase"><div class="tag">Realtime</div><div class="d"><strong>Substituir polling por <code>supabase.channel()</code></strong><span>A publication da migraçêo 0014 já está ativa para chat e notificações; falta trocar o polling pela subscription.</span></div></div>
   <div class="phase"><div class="tag">Mural</div><div class="d"><strong>Galeria compartilhada cross-book</strong><span>Hoje o mural é por turma/global; falta uma galeria cruzando livros de turmas diferentes.</span></div></div>
-  <div class="phase"><div class="tag">LGPD</div><div class="d"><strong>Moderação automática de conteúdo de menores</strong><span>Salvaguarda pendente para publicações de crianças no mural.</span></div></div>
-  <div class="phase"><div class="tag">Integração</div><div class="d"><strong>Importação Google Classroom</strong><span>Trazer turmas e alunos já existentes de fora do Andaime.</span></div></div>
+  <div class="phase"><div class="tag">LGPD</div><div class="d"><strong>Moderaçêo automática de conteúdo de menores</strong><span>Salvaguarda pendente para publicações de crianças no mural.</span></div></div>
+  <div class="phase"><div class="tag">Integraçêo</div><div class="d"><strong>Importaçêo Google Classroom</strong><span>Trazer turmas e alunos já existentes de fora do Andaime.</span></div></div>
 </div></section>
 
 <footer>

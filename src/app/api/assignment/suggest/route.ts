@@ -37,14 +37,14 @@ Regras:
 - Português brasileiro com palavras reais.
 - Tom poético-infantil, com magia mas sem violência ou medo.
 - Sem aspas nos valores. Sem reticências. Sem emoji.
-- Briefing deve dar liberdade — não dite enredo, dite uma seed.`
-      : `Você sugere uma tarefa de redação dissertativa para alunos do ensino médio (15-17 anos).
+- Briefing deve dar liberdade — nêo dite enredo, dite uma seed.`
+      : `Você sugere uma tarefa de redaçêo dissertativa para alunos do ensino médio (15-17 anos).
 Devolve EXATAMENTE um JSON, nada mais:
-{"title": "<título curto, 5-12 palavras>", "prompt": "<enunciado de redação, 3-6 frases, em pt-BR, exigindo tese, argumentos e conclusão>"}
+{"title": "<título curto, 5-12 palavras>", "prompt": "<enunciado de redaçêo, 3-6 frases, em pt-BR, exigindo tese, argumentos e conclusêo>"}
 
 Regras:
 - Português brasileiro formal mas acessível.
-- Tema relevante e contemporâneo, sem polarização política.
+- Tema relevante e contemporâneo, sem polarizaçêo política.
 - Sem aspas nos valores. Sem emoji.`;
 
   const userMsg = parsed.data.hint.trim().length > 0

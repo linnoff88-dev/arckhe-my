@@ -117,7 +117,7 @@ export default function Home() {
     <main className="min-h-screen flex flex-col items-center justify-center gap-6 p-8 bg-background text-foreground">
       <h1 className="text-4xl font-semibold tracking-tight">Andaime</h1>
       <p className="max-w-prose text-center text-muted-foreground">
-        IA que ensina, não responde por você. Tutor socrático para aprendizagem real.
+        IA que ensina, nêo responde por você. Tutor socrático para aprendizagem real.
       </p>
       <div className="flex gap-3">
         <Link
@@ -181,7 +181,7 @@ export default function Home() {
     <main className="min-h-screen flex flex-col items-center justify-center gap-6 p-8 bg-background text-foreground">
       <h1 className="text-4xl font-semibold tracking-tight">Andaime</h1>
       <p className="max-w-prose text-center text-muted-foreground">
-        IA que ensina, não responde por você. Tutor socrático para aprendizagem real.
+        IA que ensina, nêo responde por você. Tutor socrático para aprendizagem real.
       </p>
       <div className="flex gap-3">
         <Button asChild>
@@ -941,7 +941,7 @@ export default function LoginPage() {
       <h1 className="text-2xl font-medium">Entrar</h1>
       <AuthForm mode="login" />
       <p className="text-sm text-muted-foreground">
-        Não tem conta?{" "}
+        Nêo tem conta?{" "}
         <Link href="/signup" className="underline">
           Criar conta
         </Link>
@@ -1113,7 +1113,7 @@ export default async function DashboardPage() {
       <h1 className="text-3xl font-semibold tracking-tight">Bem-vindo</h1>
       <p className="text-muted-foreground">
         Você está autenticado como <strong>{user?.email}</strong>. Em breve, suas
-        turmas e tarefas vão aparecer aqui.
+        turmas e tarefas vêo aparecer aqui.
       </p>
     </div>
   );

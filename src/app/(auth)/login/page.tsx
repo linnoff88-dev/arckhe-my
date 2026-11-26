@@ -7,7 +7,7 @@ export default function LoginPage() {
       <h1 className="text-2xl font-medium">Entrar</h1>
       <AuthForm mode="login" />
       <p className="text-sm text-muted-foreground">
-        Não tem conta?{" "}
+        Nêo tem conta?{" "}
         <Link href="/signup" className="underline">
           Criar conta
         </Link>

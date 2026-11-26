@@ -70,7 +70,7 @@ export function NotificationsBell() {
       <button
         type="button"
         onClick={toggle}
-        aria-label={`notificações${unread > 0 ? `: ${unread} não lidas` : ""}`}
+        aria-label={`notificações${unread > 0 ? `: ${unread} nêo lidas` : ""}`}
         className="body-serif italic text-[0.92rem] text-[var(--ink-soft)] hover:text-[var(--magic)] transition-colors relative"
       >
         notificações

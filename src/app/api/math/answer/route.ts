@@ -95,13 +95,13 @@ Regras DURAS:
   const userMsg = `Problema:
 ${arow.prompt}
 
-Resposta esperada (CONFIDENCIAL): ${expected || "(não informada — use só o raciocínio)"}
+Resposta esperada (CONFIDENCIAL): ${expected || "(nêo informada — use só o raciocínio)"}
 
 Resposta do aluno: ${parsed.data.answer.trim()}
 Raciocínio do aluno:
 ${parsed.data.workShown.trim()}
 
-O aluno acertou? ${correct ? "SIM" : "NÃO"}`;
+O aluno acertou? ${correct ? "SIM" : "NêO"}`;
 
   let feedback = "";
   let nextStep = "";
