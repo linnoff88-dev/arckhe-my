@@ -1,11 +1,11 @@
-// Client for inemavox TTS service. Async job model:
+// Client for ARCKHÉvox TTS service. Async job model:
 //   POST /api/jobs/tts {text, engine, lang, voice?} → { id }
 //   GET  /api/jobs/{id} → poll status
 //   GET  /api/jobs/{id}/audio → mp3 bytes
 //
-// inemavox roda em http://localhost:8010 por default.
+// ARCKHÉvox roda em http://localhost:8010 por default.
 
-const INEMAVOX_URL = process.env.INEMAVOX_URL || "http://localhost:8010";
+const ARCKHÉVOX_URL = process.env.ARCKHÉVOX_URL || "http://localhost:8010";
 
 const POLL_INTERVAL_MS = 1500;
 const MAX_WAIT_MS = 90_000;
@@ -25,7 +25,7 @@ export async function generateTts(opts: TtsOptions): Promise<Buffer> {
     throw new Error("tts: empty text");
   }
 
-  const create = await fetch(`${INEMAVOX_URL}/api/jobs/tts`, {
+  const create = await fetch(`${ARCKHÉVOX_URL}/api/jobs/tts`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, engine, lang, ...(voice ? { voice } : {}) }),
@@ -42,7 +42,7 @@ export async function generateTts(opts: TtsOptions): Promise<Buffer> {
       throw new Error(`tts: timeout after ${MAX_WAIT_MS}ms`);
     }
     await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
-    const r = await fetch(`${INEMAVOX_URL}/api/jobs/${job.id}`);
+    const r = await fetch(`${ARCKHÉVOX_URL}/api/jobs/${job.id}`);
     if (!r.ok) continue;
     const j = (await r.json()) as { status: string; error?: string };
     if (j.status === "completed") break;
@@ -51,7 +51,7 @@ export async function generateTts(opts: TtsOptions): Promise<Buffer> {
     }
   }
 
-  const audio = await fetch(`${INEMAVOX_URL}/api/jobs/${job.id}/audio`);
+  const audio = await fetch(`${ARCKHÉVOX_URL}/api/jobs/${job.id}/audio`);
   if (!audio.ok) throw new Error(`tts download: HTTP ${audio.status}`);
   return Buffer.from(await audio.arrayBuffer());
 }

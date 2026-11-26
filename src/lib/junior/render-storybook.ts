@@ -3,7 +3,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 import os from "node:os";
 import fs from "node:fs/promises";
-import { generateTts, narrationFor } from "@/lib/junior/inemavox-tts";
+import { generateTts, narrationFor } from "@/lib/junior/ARCKHÉvox-tts";
 
 let bundleCache: { url: string; promise: Promise<string> } | null = null;
 
@@ -31,7 +31,7 @@ export type RenderStorybookInput = {
     epithet: string | null;
     image_data: string | null;
   }[];
-  // When true, generate TTS narration per scene via inemavox and embed as
+  // When true, generate TTS narration per scene via ARCKHÉvox and embed as
   // base64 audio in the composition. Adds 1-3s per scene to render time.
   withNarration?: boolean;
 };

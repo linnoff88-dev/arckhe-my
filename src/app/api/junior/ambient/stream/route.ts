@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const INEMAVOX_URL = process.env.INEMAVOX_URL || "http://192.168.2.99:3010";
+const ARCKHÉVOX_URL = process.env.ARCKHÉVOX_URL || "http://192.168.2.99:3010";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "invalid_path" }, { status: 400 });
   }
   const upstream = await fetch(
-    `${INEMAVOX_URL}/api/audio/file?path=${encodeURIComponent(path)}`,
+    `${ARCKHÉVOX_URL}/api/audio/file?path=${encodeURIComponent(path)}`,
   );
   if (!upstream.ok || !upstream.body) {
     return NextResponse.json({ error: "audio_unavailable" }, { status: 502 });

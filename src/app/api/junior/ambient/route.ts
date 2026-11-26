@@ -2,14 +2,14 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const INEMAVOX_URL = process.env.INEMAVOX_URL || "http://192.168.2.99:3010";
+const ARCKHÉVOX_URL = process.env.ARCKHÉVOX_URL || "http://192.168.2.99:3010";
 
 type LibraryFile = { name: string; path: string };
 type LibraryResponse = { files?: LibraryFile[] };
 
 export async function GET() {
   try {
-    const r = await fetch(`${INEMAVOX_URL}/api/audio/library?kind=music`);
+    const r = await fetch(`${ARCKHÉVOX_URL}/api/audio/library?kind=music`);
     if (!r.ok) {
       return NextResponse.json({ error: "library_failed", status: r.status }, { status: 502 });
     }

@@ -15,7 +15,7 @@
 ## File Structure (after Phase 1)
 
 ```
-my-inema/
+my-ARCKHÉ/
 ├── docs/
 │   ├── superpowers/specs/2026-05-06-andaime-design.md
 │   └── superpowers/plans/2026-05-06-andaime-phase-1-foundation.md
@@ -81,7 +81,7 @@ Each file has a single clear responsibility. Auth UI lives separately from app s
 - [ ] **Step 1.1: Initialize with create-next-app**
 
 ```bash
-cd /home/nmaldaner/projetos/my-inema
+cd /home/nmaldaner/projetos/my-ARCKHÉ
 pnpm dlx create-next-app@latest . \
   --typescript \
   --tailwind \

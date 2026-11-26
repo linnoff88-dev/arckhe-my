@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Server-side Remotion render: requests /api/junior/render?bookId=... .
-// Optional: narrate=1 ativa TTS via inemavox em cada cena (mais demorado).
+// Optional: narrate=1 ativa TTS via ARCKHÉvox em cada cena (mais demorado).
 export function RenderServerButton({ bookId, title }: { bookId: string; title: string }) {
   const [busy, setBusy] = useState(false);
   const [narrate, setNarrate] = useState(true);
@@ -91,7 +91,7 @@ export function RenderServerButton({ bookId, title }: { bookId: string; title: s
       {busy && (
         <p className="body-serif italic text-[0.78rem] text-[var(--ink-faint)] max-w-[300px] text-right leading-snug">
           {narrate
-            ? "gerando narraçêo via inemavox + montando frames com Remotion. costuma levar 30s a 5min."
+            ? "gerando narraçêo via ARCKHÉvox + montando frames com Remotion. costuma levar 30s a 5min."
             : "montando frames com Remotion. costuma levar 30s a 3min."}
         </p>
       )}

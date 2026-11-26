@@ -1,6 +1,6 @@
 import { generateCaption, type Caption, type CaptionKind } from "./caption";
 
-const INEMAIMG_URL = process.env.INEMAIMG_URL || "http://localhost:8000";
+const ARCKHÉIMG_URL = process.env.ARCKHÉIMG_URL || "http://localhost:8000";
 
 const NO_TEXT_RIDER =
   "Absolutely no text, no letters, no words, no labels, no signs, no writing of any kind anywhere in the image.";
@@ -11,7 +11,7 @@ const PROMPTS: Record<CaptionKind, (desc: string) => string> = {
   setting: (desc) =>
     `Children's storybook illustration, gentle watercolor and ink, wide establishing scene of a place — no people in frame, focus on the environment itself. Soft warm lighting on a cream parchment background, in the style of a beautifully illustrated middle-grade book for ages 8-12. Wholesome and kid-friendly. ${NO_TEXT_RIDER} Place: ${desc}`,
   scene: (desc) =>
-    `Children's storybook illustration, gentle watercolor and ink, narrative scene combining the provided reference characters inside the provided reference setting, faithful to the references for character likeness and place mood. Cinematic mid-shot composition, soft warm lighting on a cream parchment background, in the style of a beautifully illustrated middle-grade book for ages 8-12. Wholesome and kid-friendly. ${NO_TEXT_RIDER} What is happening: ${desc}`,
+    `Children's storybook illustration, gentle watercolor and ink, narrative scene combining the provided reference characters inside the provided reference setting, faithful to the references for character likeness and place mood. CARCKHÉtic mid-shot composition, soft warm lighting on a cream parchment background, in the style of a beautifully illustrated middle-grade book for ages 8-12. Wholesome and kid-friendly. ${NO_TEXT_RIDER} What is happening: ${desc}`,
   object: (desc) =>
     `Children's storybook illustration, gentle watercolor and ink, single object portrait centered on a cream parchment background — no people, no hands, no environment, only the object itself in clear focus with a soft cast shadow. Soft warm lighting, in the style of a beautifully illustrated middle-grade book for ages 8-12. Wholesome and kid-friendly. ${NO_TEXT_RIDER} Object: ${desc}`,
 };
@@ -45,10 +45,10 @@ export async function illustrate(
   options: IllustrateOptions = {},
 ): Promise<IllustrateOutcome> {
   const { referenceImages, seed } = options;
-  // Pre-flight: surface friendly errors instead of 90s timeout when inemaimg
+  // Pre-flight: surface friendly errors instead of 90s timeout when ARCKHÉimg
   // is between models or down.
   try {
-    const h = await fetch(`${INEMAIMG_URL}/health`, {
+    const h = await fetch(`${ARCKHÉIMG_URL}/health`, {
       signal: AbortSignal.timeout(3000),
     }).then(
       (r) =>
@@ -70,7 +70,7 @@ export async function illustrate(
   const refs = (referenceImages ?? []).filter((s) => typeof s === "string" && s.length > 0).slice(0, 4);
 
   const imagePromise = (async () => {
-    const r = await fetch(`${INEMAIMG_URL}/generate`, {
+    const r = await fetch(`${ARCKHÉIMG_URL}/generate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

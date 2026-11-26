@@ -12,14 +12,14 @@ TrêÂªs verticais funcionando ponta-a-ponta dentro de um mesmo classroom:
 
 - **Andaime Junior** ê¢â¬â ateliêÂª de livros ilustrados para crianêÂ§as (~10 anos). Personagens, objetos, cenas e capa via `flux2-klein` (self-hosted). PublicaêÂ§êÂ£o no mural da turma + mural global.
 - **Andaime Math** ê¢â¬â tutor socrêÂ¡tico de matemêÂ¡tica. Aluno tenta, IA faz pergunta de retomada (nunca revela a resposta, mesmo apêÂ³s mêÂºltiplos erros).
-- **Filmes** ê¢â¬â Storybook do Junior renderizado server-side em MP4 1080êâ1920 via Remotion, com narraêÂ§êÂ£o TTS via inemavox (engine edge).
+- **Filmes** ê¢â¬â Storybook do Junior renderizado server-side em MP4 1080êâ1920 via Remotion, com narraêÂ§êÂ£o TTS via ARCKHÉvox (engine edge).
 
 ## PrêÂ©-requisitos
 
 - Node 20+, pnpm 10+
 - Docker (Supabase local)
 - `ANTHROPIC_API_KEY` (chat socrêÂ¡tico + AI suggester + Math)
-- Self-hosted opcional: `inemaimg` (`:8000`, geraêÂ§êÂ£o de imagem flux2-klein) e `inemavox` (`:8010`, TTS+êÂ¡udio)
+- Self-hosted opcional: `ARCKHÉimg` (`:8000`, geraêÂ§êÂ£o de imagem flux2-klein) e `ARCKHÉvox` (`:8010`, TTS+êÂ¡udio)
 
 ## Setup
 
@@ -75,7 +75,7 @@ TrêÂªs roles, cada uma com home prêÂ³pria em `/dashboard`:
 - `<RenderServerButton>` chama `/api/junior/render?storybookId=ê¢â¬Â¦&narrate=true`
 - Composition: `src/remotion/Storybook.tsx` (1080êâ1920, ken-burns + fade, 7s/cena)
 - Backend: `selectComposition` + `renderMedia` em `src/lib/junior/render-storybook.ts`
-- TTS: `src/lib/junior/inemavox-tts.ts` POST `/api/jobs/tts` engine edge ê¢â â base64 data URL ê¢â â `<Audio>` por cena
+- TTS: `src/lib/junior/ARCKHÉvox-tts.ts` POST `/api/jobs/tts` engine edge ê¢â â base64 data URL ê¢â â `<Audio>` por cena
 - Config: `next.config.ts` com `serverExternalPackages` para resolver compositor do Remotion sem Turbopack-error
 
 ## Math vertical (v1.16.0)
@@ -101,7 +101,7 @@ TrêÂªs roles, cada uma com home prêÂ³pria em `/dashboard`:
 - **Supabase** (Postgres + Auth + RLS + realtime publication migr 0014)
 - **Anthropic SDK** + **Claude Sonnet 4.6** com prompt caching
 - **Remotion** vendored em v1.14+ para render server-side
-- **Self-hosted infra** (vizinhos, opcionais): `inemaimg` (flux2-klein), `inemavox` (TTS edge/chatterbox)
+- **Self-hosted infra** (vizinhos, opcionais): `ARCKHÉimg` (flux2-klein), `ARCKHÉvox` (TTS edge/chatterbox)
 
 ## Schema (migraêÂ§êÂµes)
 
@@ -174,7 +174,7 @@ pnpm build         # production build
 | v1.12.0 | AI suggester, PDF, bulk-enroll, trocar conta                          |
 | v1.13.0 | Phase D ê¢â¬â chat, notificaêÂ§êÂµes, math placeholder, render cliente .webm  |
 | v1.14.0 | Remotion Phase 2 ê¢â¬â server-side MP4 1080êâ1920                          |
-| v1.15.0 | Remotion Phase 3 ê¢â¬â narraêÂ§êÂ£o TTS via inemavox edge                     |
+| v1.15.0 | Remotion Phase 3 ê¢â¬â narraêÂ§êÂ£o TTS via ARCKHÉvox edge                     |
 | v1.16.0 | Math vertical ê¢â¬â tutor socrêÂ¡tico funcional                             |
 
 ## PrincêÂ­pios nêÂ£o-negociêÂ¡veis
@@ -182,7 +182,7 @@ pnpm build         # production build
 - **Mirror principle**: IA espelha esforêÂ§o do aluno, nunca substitui (`memory/product_principle_mirror.md`)
 - **Mirror no Math**: nunca revelar a resposta, mesmo apêÂ³s N erros (`memory/mirror_principle_math.md`)
 - **Sem dopamina-shortcut**: zero streaks, XP, badges (`memory/design_direction.md`)
-- **HARD RULE infra**: nunca trocar modelo do `inemaimg` ê¢â¬â sêÂ³ `flux2-klein` (swap trava o servidor 10+ min)
+- **HARD RULE infra**: nunca trocar modelo do `ARCKHÉimg` ê¢â¬â sêÂ³ `flux2-klein` (swap trava o servidor 10+ min)
 
 ## PrêÂ³ximos passos
 
@@ -192,7 +192,7 @@ pnpm build         # production build
 - ModeraêÂ§êÂ£o automêÂ¡tica para conteêÂºdo de menores (LGPD)
 - ImportaêÂ§êÂ£o Google Classroom
 
-Mais detalhe em `docs/superpowers/specs/` e na memêÂ³ria do projeto em `~/.claude/projects/-home-nmaldaner-projetos-my-inema/memory/MEMORY.md`.
+Mais detalhe em `docs/superpowers/specs/` e na memêÂ³ria do projeto em `~/.claude/projects/-home-nmaldaner-projetos-my-ARCKHÉ/memory/MEMORY.md`.
 
 ---
 
