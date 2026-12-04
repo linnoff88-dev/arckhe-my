@@ -38,7 +38,7 @@ export function MuralReader({ id }: { id: string }) {
   if (error) {
     return (
       <p className="body-serif text-[var(--crimson)] italic">
-        Nêo consegui abrir esse livro: {error}
+        Não consegui abrir esse livro: {error}
       </p>
     );
   }

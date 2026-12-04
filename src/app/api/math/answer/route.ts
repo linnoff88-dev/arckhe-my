@@ -95,7 +95,7 @@ Regras DURAS:
   const userMsg = `Problema:
 ${arow.prompt}
 
-Resposta esperada (CONFIDENCIAL): ${expected || "(nêo informada — use só o raciocínio)"}
+Resposta esperada (CONFIDENCIAL): ${expected || "(não informada — use só o raciocínio)"}
 
 Resposta do aluno: ${parsed.data.answer.trim()}
 Raciocínio do aluno:

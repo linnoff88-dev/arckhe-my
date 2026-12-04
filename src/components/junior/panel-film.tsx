@@ -324,7 +324,7 @@ function PublishBlock({
       });
       setConfirming(false);
     } catch {
-      setErrorMsg("Nêo consegui publicar. Tenta de novo?");
+      setErrorMsg("Não consegui publicar. Tenta de novo?");
     } finally {
       setBusy(false);
     }
@@ -341,7 +341,7 @@ function PublishBlock({
         headers: apiHeaders(),
       });
       if (!r.ok) {
-        setErrorMsg("Nêo consegui tirar do mural.");
+        setErrorMsg("Não consegui tirar do mural.");
         return;
       }
       onChange({ publishedAt: null, publishedTitle: null });
@@ -499,13 +499,13 @@ function messageFor(error: string | undefined): string {
     case "no_scenes":
       return "Crie pelo menos uma cena antes de publicar.";
     case "no_book":
-      return "Nêo achei seu livro. Recarrega a página?";
+      return "Não achei seu livro. Recarrega a página?";
     case "auth_required":
       return "Precisa entrar pra publicar.";
     case "class_scope_requires_attempt":
-      return "Esse livro nêo está em uma aula — só pode ir pro mural geral.";
+      return "Esse livro não está em uma aula — só pode ir pro mural geral.";
     default:
-      return "Nêo consegui publicar. Tenta de novo?";
+      return "Não consegui publicar. Tenta de novo?";
   }
 }
 

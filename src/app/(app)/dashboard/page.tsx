@@ -75,7 +75,7 @@ export default async function DashboardPage() {
     const newLabel = isParent ? "Novo grupo" : "Nova turma";
     const emptyText = isParent
       ? "Crie um grupo pra cadastrar seus filhos e mandar tarefas pra eles."
-      : "Você ainda nêo criou nenhuma turma. Comece criando uma.";
+      : "Você ainda não criou nenhuma turma. Comece criando uma.";
 
     return (
       <div className="flex flex-col gap-6 max-w-4xl">

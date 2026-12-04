@@ -243,7 +243,7 @@ export function AssignmentWorkspace({
                     <Textarea
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
-                      placeholder="Compartilhe sua revisêo, dúvida ou raciocínio..."
+                      placeholder="Compartilhe sua revisão, dúvida ou raciocínio..."
                       rows={4}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -276,16 +276,16 @@ export function AssignmentWorkspace({
             {!isSubmitted && (
               <Card>
                 <CardHeader>
-                  <CardTitle>3. Versêo final</CardTitle>
+                  <CardTitle>3. Versão final</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
                   <p className="text-sm text-muted-foreground">
-                    Quando estiver pronto, escreva sua versêo final consolidada. Esta é a entrega.
+                    Quando estiver pronto, escreva sua versão final consolidada. Esta é a entrega.
                   </p>
                   <Textarea
                     value={finalText}
                     onChange={(e) => setFinalText(e.target.value)}
-                    placeholder="Sua versêo final..."
+                    placeholder="Sua versão final..."
                     rows={8}
                   />
                   <Button
@@ -293,7 +293,7 @@ export function AssignmentWorkspace({
                     disabled={finalLoading || finalText.trim().length < 50}
                     className="self-start"
                   >
-                    {finalLoading ? "Finalizando..." : "Entregar versêo final"}
+                    {finalLoading ? "Finalizando..." : "Entregar versão final"}
                   </Button>
                 </CardContent>
               </Card>
@@ -323,7 +323,7 @@ function TurnBubble({ turn }: { turn: Turn }) {
         )}
         {turn.kind === "final" && (
           <div className="text-xs uppercase tracking-wide opacity-70 mb-1">
-            Versêo final
+            Versão final
           </div>
         )}
         {turn.content}

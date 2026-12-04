@@ -116,7 +116,7 @@ export default async function TeacherClassPage({
                             {a.title}
                           </span>
                           <span className="body-serif italic text-[0.72rem] text-[var(--ink-faint)] shrink-0">
-                            {a.lesson_type === "junior_books" ? "book" : "redaçêo"}
+                            {a.lesson_type === "junior_books" ? "book" : "redação"}
                           </span>
                         </div>
                         {a.prompt && (

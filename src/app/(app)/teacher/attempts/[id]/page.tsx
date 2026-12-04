@@ -75,7 +75,7 @@ export default async function TeacherAttemptPage({
         <CardContent className="flex flex-col gap-3">
           {(turns?.length ?? 0) === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Aluno ainda nêo começou.
+              Aluno ainda não começou.
             </p>
           ) : (
             turns?.map((t) => <TurnRow key={t.id} turn={t} />)

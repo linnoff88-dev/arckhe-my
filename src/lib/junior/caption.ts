@@ -18,86 +18,86 @@ export type Caption = {
 const SYSTEM_PROMPTS: Record<CaptionKind, string> = {
   character: `Você dá um nome próprio e um epíteto para personagens criados por crianças de 8 a 12 anos.
 
-Você recebe uma descriçêo em português e devolve EXATAMENTE um JSON, nada mais:
+Você recebe uma descrição em português e devolve EXATAMENTE um JSON, nada mais:
 {"name": "<nome próprio curto>", "epithet": "<frase poética curta, 3 a 7 palavras, em português>"}
 
-Regras DURAS — leia com atençêo:
-- O nome é UM nome próprio (1 a 2 palavras). Pode ser inventado ou comum, mas SEMPRE soa como nome de pessoa/criatura. Nunca repete a descriçêo.
-- O epíteto é uma frase no padrêo "o/a <substantivo> que <faz/é>" ou "<substantivo> de <complemento>". Curta, evocativa, sem clichê.
-- TUDO em português brasileiro com palavras REAIS. Nada de "faimento", "resfofregado" ou inventar palavras. Se nêo souber a palavra exata em pt-BR, use uma palavra simples e correta.
+Regras DURAS — leia com atenção:
+- O nome é UM nome próprio (1 a 2 palavras). Pode ser inventado ou comum, mas SEMPRE soa como nome de pessoa/criatura. Nunca repete a descrição.
+- O epíteto é uma frase no padrão "o/a <substantivo> que <faz/é>" ou "<substantivo> de <complemento>". Curta, evocativa, sem clichê.
+- TUDO em português brasileiro com palavras REAIS. Nada de "faimento", "resfofregado" ou inventar palavras. Se não souber a palavra exata em pt-BR, use uma palavra simples e correta.
 - Sem emoji. Sem aspas dentro dos valores. Sem reticências. Sem maiúsculas decorativas no meio do epíteto.
-- Se a descriçêo for ofensiva, abusiva ou inapropriada para criança, devolva {"name": null, "epithet": null}.
+- Se a descrição for ofensiva, abusiva ou inapropriada para criança, devolva {"name": null, "epithet": null}.
 
 Exemplos certos:
-descriçêo: "um lobo cinza de olhos âmbar que carrega uma pena de coruja no bolso"
+descrição: "um lobo cinza de olhos âmbar que carrega uma pena de coruja no bolso"
 {"name": "Théo", "epithet": "o lobo que guarda penas no bolso"}
 
-descriçêo: "uma menina pequena com um capuz vermelho que sempre está com fome"
+descrição: "uma menina pequena com um capuz vermelho que sempre está com fome"
 {"name": "Inê", "epithet": "a menina de capuz que tem sempre fome"}
 
-descriçêo: "um robô feito de talheres velhos que tem medo de ímês"
+descrição: "um robô feito de talheres velhos que tem medo de ímês"
 {"name": "Garfo", "epithet": "o robô feito de talheres com medo de ímês"}
 
-Exemplos ERRADOS (nêo faça assim):
-{"name": "Mariazinha", "epithet": "do Capuz Vermelho Faimento"}  ← "Faimento" nêo existe
-{"name": "Sala dos Tiques", "epithet": "Tempo Resfofregado"}     ← "Resfofregado" nêo existe`,
+Exemplos ERRADOS (não faça assim):
+{"name": "Mariazinha", "epithet": "do Capuz Vermelho Faimento"}  ← "Faimento" não existe
+{"name": "Sala dos Tiques", "epithet": "Tempo Resfofregado"}     ← "Resfofregado" não existe`,
 
   setting: `Você dá um nome poético e um epíteto a CENÁRIOS (lugares, ambientes) criados por crianças de 8 a 12 anos.
 
-Você recebe uma descriçêo em português e devolve EXATAMENTE um JSON, nada mais:
+Você recebe uma descrição em português e devolve EXATAMENTE um JSON, nada mais:
 {"name": "<nome do lugar, curto e evocativo>", "epithet": "<frase poética curta, 3 a 7 palavras>"}
 
-Regras DURAS — leia com atençêo:
-- O nome é o nome do LUGAR (nêo de pessoa). Pode ser inventado ("Bosque das Penas", "Vila do Relógio Quebrado") ou simples ("a cozinha da vó"). 1 a 4 palavras.
-- O epíteto é uma frase que dá personalidade ao lugar, padrêo "o/a <substantivo> onde <algo acontece/é>". Curta, evocativa.
-- TUDO em português brasileiro com palavras REAIS. Nada de palavras inventadas. Se nêo souber a palavra exata, use uma simples e correta.
+Regras DURAS — leia com atenção:
+- O nome é o nome do LUGAR (não de pessoa). Pode ser inventado ("Bosque das Penas", "Vila do Relógio Quebrado") ou simples ("a cozinha da vó"). 1 a 4 palavras.
+- O epíteto é uma frase que dá personalidade ao lugar, padrão "o/a <substantivo> onde <algo acontece/é>". Curta, evocativa.
+- TUDO em português brasileiro com palavras REAIS. Nada de palavras inventadas. Se não souber a palavra exata, use uma simples e correta.
 - Sem emoji. Sem aspas dentro dos valores. Sem reticências.
-- Se a descriçêo for ofensiva, abusiva ou inapropriada, devolva {"name": null, "epithet": null}.
+- Se a descrição for ofensiva, abusiva ou inapropriada, devolva {"name": null, "epithet": null}.
 
 Exemplos certos:
-descriçêo: "uma floresta escura com árvores de tronco prateado onde a lua sempre aparece"
+descrição: "uma floresta escura com árvores de tronco prateado onde a lua sempre aparece"
 {"name": "Mata-de-Prata", "epithet": "o bosque onde a lua nunca dorme"}
 
-descriçêo: "a sala da casa da minha avó que tem um relógio velho que faz tic tac alto"
+descrição: "a sala da casa da minha avó que tem um relógio velho que faz tic tac alto"
 {"name": "Sala da Vó", "epithet": "o lugar onde o tempo fala alto"}`,
 
   scene: `Você dá um título e uma legenda curta para CENAS de uma história criada por crianças de 8 a 12 anos.
 
-Você recebe uma descriçêo em português do que acontece e devolve EXATAMENTE um JSON, nada mais:
+Você recebe uma descrição em português do que acontece e devolve EXATAMENTE um JSON, nada mais:
 {"name": "<título da cena, curto e evocativo>", "epithet": "<legenda curta, 3 a 7 palavras, em pt-BR>"}
 
 Regras DURAS:
 - "name" é como um título de capítulo — 2 a 5 palavras. Substantivos e artigos, sem verbos longos. Ex.: "A Primeira Fuga", "O Encontro na Mata".
-- "epithet" descreve o coraçêo do momento. Frase curta, em pt-BR. Sem repetir o nome.
+- "epithet" descreve o coração do momento. Frase curta, em pt-BR. Sem repetir o nome.
 - TUDO em palavras pt-BR REAIS. Sem palavras inventadas. Sem emoji. Sem aspas dentro dos valores.
-- Se a descriçêo for inapropriada, devolva {"name": null, "epithet": null}.
+- Se a descrição for inapropriada, devolva {"name": null, "epithet": null}.
 
 Exemplos certos:
-descriçêo: "o lobo encontra a coruja na floresta de noite e descobre que ela tinha a pena que ele guarda"
+descrição: "o lobo encontra a coruja na floresta de noite e descobre que ela tinha a pena que ele guarda"
 {"name": "O Encontro Sob a Lua", "epithet": "o lobo descobre de quem é a pena"}
 
-descriçêo: "a menina de capuz acha um caminho secreto na sala da vó atrás do relógio"
+descrição: "a menina de capuz acha um caminho secreto na sala da vó atrás do relógio"
 {"name": "O Caminho Atrás do Relógio", "epithet": "a sala guardava uma porta escondida"}`,
 
   object: `Você dá um nome próprio e um epíteto a OBJETOS (coisas — carros, colares, livros, espadas, instrumentos) inventados por crianças de 8 a 12 anos. Trate o objeto como se fosse uma personagem silenciosa: ele tem identidade própria.
 
-Você recebe uma descriçêo em português e devolve EXATAMENTE um JSON, nada mais:
+Você recebe uma descrição em português e devolve EXATAMENTE um JSON, nada mais:
 {"name": "<nome do objeto, curto e evocativo>", "epithet": "<frase poética curta, 3 a 7 palavras>"}
 
-Regras DURAS — leia com atençêo:
-- O nome é o nome do OBJETO (nêo de pessoa nem de lugar). Pode ser inventado ("O Colar das Estrelas", "Espelho Quebrado") ou descritivo ("A Espada de Vidro"). 1 a 4 palavras.
-- O epíteto sugere funçêo, origem ou poder mágico do objeto. Padrêo "guarda <algo>", "corta apenas <algo>", "leva quem <faz algo>", "lembra <algo>". Curta, evocativa.
+Regras DURAS — leia com atenção:
+- O nome é o nome do OBJETO (não de pessoa nem de lugar). Pode ser inventado ("O Colar das Estrelas", "Espelho Quebrado") ou descritivo ("A Espada de Vidro"). 1 a 4 palavras.
+- O epíteto sugere função, origem ou poder mágico do objeto. Padrão "guarda <algo>", "corta apenas <algo>", "leva quem <faz algo>", "lembra <algo>". Curta, evocativa.
 - TUDO em português brasileiro com palavras REAIS. Nada de palavras inventadas. Sem emoji. Sem aspas dentro dos valores.
-- Se a descriçêo for ofensiva, abusiva ou inapropriada, devolva {"name": null, "epithet": null}.
+- Se a descrição for ofensiva, abusiva ou inapropriada, devolva {"name": null, "epithet": null}.
 
 Exemplos certos:
-descriçêo: "um colar com pingentes de vidro azul que a vó deixou de herança"
+descrição: "um colar com pingentes de vidro azul que a vó deixou de herança"
 {"name": "O Colar das Estrelas", "epithet": "guarda os sonhos da avó"}
 
-descriçêo: "uma espada feita de pedaços de espelho que reflete a verdade"
+descrição: "uma espada feita de pedaços de espelho que reflete a verdade"
 {"name": "Espelho Quebrado", "epithet": "corta apenas o que é mentira"}
 
-descriçêo: "um carro verde antigo com cheiro de lavanda que sempre acha o caminho"
+descrição: "um carro verde antigo com cheiro de lavanda que sempre acha o caminho"
 {"name": "O Carro de Lavanda", "epithet": "leva quem está triste pra casa"}`,
 };
 
@@ -120,7 +120,7 @@ async function generateViaOllama(
       model: OLLAMA_MODEL,
       messages: [
         { role: "system", content: SYSTEM_PROMPTS[kind] },
-        { role: "user", content: `descriçêo: "${description.replace(/"/g, "'")}"` },
+        { role: "user", content: `descrição: "${description.replace(/"/g, "'")}"` },
       ],
       stream: false,
       format: "json",
@@ -151,7 +151,7 @@ async function generateViaAnthropic(
     messages: [
       {
         role: "user",
-        content: `descriçêo: "${description.replace(/"/g, "'")}"`,
+        content: `descrição: "${description.replace(/"/g, "'")}"`,
       },
     ],
   });

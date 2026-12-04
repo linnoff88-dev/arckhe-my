@@ -71,7 +71,7 @@ export function ChatThread({
       });
       if (!r.ok) {
         const j = await r.json().catch(() => ({}));
-        setError(j.error ?? "Nêo consegui enviar.");
+        setError(j.error ?? "Não consegui enviar.");
         return;
       }
       setBody("");

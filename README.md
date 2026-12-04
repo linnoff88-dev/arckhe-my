@@ -1,4 +1,4 @@
-[![arckhe-my-inema — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-my-inema/)
+[![arckhe-my — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-my/)
 
 # Andaime
 

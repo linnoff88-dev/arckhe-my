@@ -34,7 +34,7 @@ export function JuniorAssignmentEntry({
         });
         const j = await r.json();
         if (!r.ok || !j.attemptId) {
-          if (!cancelled) setError(j.error ?? "Nêo consegui abrir a aula.");
+          if (!cancelled) setError(j.error ?? "Não consegui abrir a aula.");
           return;
         }
         if (!cancelled) setAttemptId(j.attemptId);

@@ -26,7 +26,7 @@ export function ClassActions({
     });
     setBusy(false);
     if (!r.ok) {
-      alert("Nêo consegui renomear.");
+      alert("Não consegui renomear.");
       return;
     }
     router.refresh();
@@ -46,7 +46,7 @@ export function ClassActions({
     });
     setBusy(false);
     if (!r.ok) {
-      alert("Nêo consegui apagar.");
+      alert("Não consegui apagar.");
       return;
     }
     router.push("/dashboard");

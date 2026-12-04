@@ -29,7 +29,7 @@ export function JoinClassForm() {
     });
     if (!res.ok) {
       const j = await res.json().catch(() => ({}));
-      setError(j.error === "class_not_found" ? "Código nêo encontrado." : "Falha ao entrar.");
+      setError(j.error === "class_not_found" ? "Código não encontrado." : "Falha ao entrar.");
       setLoading(false);
       return;
     }

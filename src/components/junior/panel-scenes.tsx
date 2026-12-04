@@ -161,8 +161,8 @@ export function PanelScenes({
         </h2>
         <p className="body-serif text-[1rem] leading-[1.55] text-[var(--ink-soft)] max-w-[58ch]">
           Escolha o lugar, quem está nele e que objetos aparecem. Depois conta
-          o que acontece. A ilustraçêo vai usar suas escolhas como referência,
-          entêo personagens e objetos continuam parecidos com o que você criou.
+          o que acontece. A ilustração vai usar suas escolhas como referência,
+          então personagens e objetos continuam parecidos com o que você criou.
         </p>
 
         {/* Setting picker */}
@@ -355,9 +355,9 @@ function messageFor(error: string | undefined): string {
     case "model_not_ready":
       return "O ilustrador está preparando os pincéis. Aguarde uns segundos e tente de novo.";
     case "image_server_unreachable":
-      return "Nêo consigo falar com o ilustrador agora.";
+      return "Não consigo falar com o ilustrador agora.";
     case "timeout":
-      return "A primeira ilustraçêo demora um pouquinho — tenta de novo daqui a pouco.";
+      return "A primeira ilustração demora um pouquinho — tenta de novo daqui a pouco.";
     case "no_character_slots":
       return "Escolhe ao menos um personagem.";
     case "setting_not_found":

@@ -23,7 +23,7 @@ export function RoleUpgradeBlock() {
       });
       const j = await r.json();
       if (!r.ok) {
-        setError(j.error ?? "Nêo consegui trocar.");
+        setError(j.error ?? "Não consegui trocar.");
         return;
       }
       router.refresh();

@@ -30,7 +30,7 @@ export function FeedbackBlock({
     });
     setBusy(false);
     if (!r.ok) {
-      setError("Nêo consegui salvar.");
+      setError("Não consegui salvar.");
       return;
     }
     setEditing(false);
@@ -46,7 +46,7 @@ export function FeedbackBlock({
     });
     setBusy(false);
     if (!r.ok) {
-      setError("Nêo consegui apagar.");
+      setError("Não consegui apagar.");
       return;
     }
     setBody("");

@@ -34,7 +34,7 @@ export function NewAssignmentForm({ classId }: { classId: string }) {
       });
       const j = await r.json();
       if (!r.ok) {
-        setError(j.error ?? "Nêo consegui sugerir.");
+        setError(j.error ?? "Não consegui sugerir.");
         return;
       }
       if (j.title) setTitle(j.title);
@@ -95,7 +95,7 @@ export function NewAssignmentForm({ classId }: { classId: string }) {
           <TypeCard
             current={lessonType}
             value="essay"
-            title="Redaçêo dissertativa"
+            title="Redação dissertativa"
             desc="Aluno escreve com tutoria via chat. Tese, argumentos, autonomy_score."
             onPick={setLessonType}
           />
@@ -110,7 +110,7 @@ export function NewAssignmentForm({ classId }: { classId: string }) {
             current={lessonType}
             value="math_manim"
             title="Math · Manim"
-            desc="Aluno resolve um problema, mostra o raciocínio, recebe feedback socrático da IA. (animaçêo Manim virá depois.)"
+            desc="Aluno resolve um problema, mostra o raciocínio, recebe feedback socrático da IA. (animação Manim virá depois.)"
             onPick={setLessonType}
           />
         </div>
@@ -139,7 +139,7 @@ export function NewAssignmentForm({ classId }: { classId: string }) {
           onChange={(e) => setTitle(e.target.value)}
           placeholder={
             lessonType === "essay"
-              ? "Redaçêo: tecnologia e educaçêo"
+              ? "Redação: tecnologia e educação"
               : "Crie um livro: 'Uma viagem inesperada'"
           }
           required
@@ -164,8 +164,8 @@ export function NewAssignmentForm({ classId }: { classId: string }) {
             lessonType === "essay"
               ? "Apresente uma tese sobre o impacto da IA na aprendizagem..."
               : lessonType === "math_manim"
-                ? "ex: Resolva a equaçêo 3x + 5 = 14. Mostre o passo-a-passo."
-                : "Tema, dica, restriçêo que a turma toda vai usar. Pode deixar em branco."
+                ? "ex: Resolva a equação 3x + 5 = 14. Mostre o passo-a-passo."
+                : "Tema, dica, restrição que a turma toda vai usar. Pode deixar em branco."
           }
           required={lessonType !== "junior_books"}
           minLength={lessonType === "essay" ? 20 : lessonType === "math_manim" ? 10 : undefined}
@@ -191,13 +191,13 @@ export function NewAssignmentForm({ classId }: { classId: string }) {
       {lessonType === "essay" && (
         <>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="criteria">Critérios de avaliaçêo (opcional)</Label>
+            <Label htmlFor="criteria">Critérios de avaliação (opcional)</Label>
             <Textarea
               id="criteria"
               value={criteria}
               onChange={(e) => setCriteria(e.target.value)}
               rows={4}
-              placeholder="Tese clara, argumentos com evidência, conclusêo consistente..."
+              placeholder="Tese clara, argumentos com evidência, conclusão consistente..."
             />
           </div>
           <div className="grid grid-cols-2 gap-4">

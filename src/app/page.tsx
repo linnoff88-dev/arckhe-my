@@ -34,7 +34,7 @@ export default async function Home() {
           <p className="body-serif text-[1.05rem] text-center text-[var(--ink-soft)] leading-[1.55]">
             IA que ensina,{" "}
             <span className="display-italic text-[var(--magic)]">
-              nêo responde por você.
+              não responde por você.
             </span>{" "}
             Tutor socrático para aprendizagem real — a IA devolve perguntas em vez
             de respostas, e mantém o trabalho cognitivo com o aluno.
@@ -52,7 +52,7 @@ export default async function Home() {
           />
           <InfoBlock
             label="Filmes"
-            text="Os livros viram vídeos verticais com narraçêo — prontos pra compartilhar."
+            text="Os livros viram vídeos verticais com narração — prontos pra compartilhar."
           />
         </div>
 

@@ -67,7 +67,7 @@ export function RenderServerButton({ bookId, title }: { bookId: string; title: s
           onChange={(e) => setNarrate(e.target.checked)}
           disabled={busy}
         />
-        com narraçêo (TTS pt-BR)
+        com narração (TTS pt-BR)
       </label>
       <button
         type="button"
@@ -91,7 +91,7 @@ export function RenderServerButton({ bookId, title }: { bookId: string; title: s
       {busy && (
         <p className="body-serif italic text-[0.78rem] text-[var(--ink-faint)] max-w-[300px] text-right leading-snug">
           {narrate
-            ? "gerando narraçêo via ARCKHÉvox + montando frames com Remotion. costuma levar 30s a 5min."
+            ? "gerando narração via ARCKHÉvox + montando frames com Remotion. costuma levar 30s a 5min."
             : "montando frames com Remotion. costuma levar 30s a 3min."}
         </p>
       )}

@@ -70,7 +70,7 @@ export function TeacherJuniorReader({
 
         {scenes.length === 0 ? (
           <p className="body-serif italic text-[var(--ink-faint)]">
-            esse aluno ainda nêo criou cenas.
+            esse aluno ainda não criou cenas.
           </p>
         ) : (
           <PanelFilm scenes={adapted} readOnly />

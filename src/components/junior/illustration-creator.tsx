@@ -61,7 +61,7 @@ const COPY: Record<"character" | "object" | "setting", Copy> = {
       </>
     ),
     intro:
-      "Os lugares sêo têo personagens quanto os personagens. Cada cenário que você cria entra no seu mundo lá em cima.",
+      "Os lugares são tão personagens quanto os personagens. Cada cenário que você cria entra no seu mundo lá em cima.",
     placeholder:
       'Ex.: "Uma floresta escura com árvores de tronco prateado onde a lua sempre aparece..."',
     tip: "como é o céu, qual o cheiro, o que se ouve, qual a luz, o que existe que ninguém imaginaria...",
@@ -219,9 +219,9 @@ function messageFor(error: string | undefined, intro: string): string {
     case "model_not_ready":
       return "O ilustrador está preparando os pincéis. Aguarde uns segundos e tente de novo.";
     case "image_server_unreachable":
-      return "Nêo consigo falar com o ilustrador agora.";
+      return "Não consigo falar com o ilustrador agora.";
     case "timeout":
-      return "A primeira ilustraçêo demora um pouquinho — tenta de novo daqui a pouco.";
+      return "A primeira ilustração demora um pouquinho — tenta de novo daqui a pouco.";
     default:
       return `${intro} Tenta de novo?`;
   }
