@@ -8,14 +8,14 @@ Três verticais funcionando ponta-a-ponta dentro de um mesmo classroom:
 
 - **Andaime Junior** — ateliê de livros ilustrados para crianças (~10 anos). Personagens, objetos, cenas e capa via `flux2-klein` (self-hosted). Publicação no mural da turma + mural global.
 - **Andaime Math** — tutor socrático de matemática. Aluno tenta, IA faz pergunta de retomada (nunca revela a resposta, mesmo após múltiplos erros).
-- **Filmes** — Storybook do Junior renderizado server-side em MP4 1080×1920 via Remotion, com narração TTS via inemavox (engine edge).
+- **Filmes** — Storybook do Junior renderizado server-side em MP4 1080×1920 via Remotion, com narração TTS via arckhevox (engine edge).
 
 ## Pré-requisitos
 
 - Node 20+, pnpm 10+
 - Docker (Supabase local)
 - `ANTHROPIC_API_KEY` (chat socrático + AI suggester + Math)
-- Self-hosted opcional: `inemaimg` (`:8000`, geração de imagem flux2-klein) e `inemavox` (`:8010`, TTS+áudio)
+- Self-hosted opcional: `arckheimg` (`:8000`, geração de imagem flux2-klein) e `arckhevox` (`:8010`, TTS+áudio)
 
 ## Setup
 
@@ -71,7 +71,7 @@ Três roles, cada uma com home própria em `/dashboard`:
 - `<RenderServerButton>` chama `/api/junior/render?storybookId=…&narrate=true`
 - Composition: `src/remotion/Storybook.tsx` (1080×1920, ken-burns + fade, 7s/cena)
 - Backend: `selectComposition` + `renderMedia` em `src/lib/junior/render-storybook.ts`
-- TTS: `src/lib/junior/inemavox-tts.ts` POST `/api/jobs/tts` engine edge → base64 data URL → `<Audio>` por cena
+- TTS: `src/lib/junior/arckhevox-tts.ts` POST `/api/jobs/tts` engine edge → base64 data URL → `<Audio>` por cena
 - Config: `next.config.ts` com `serverExternalPackages` para resolver compositor do Remotion sem Turbopack-error
 
 ## Math vertical (v1.16.0)
@@ -97,7 +97,7 @@ Três roles, cada uma com home própria em `/dashboard`:
 - **Supabase** (Postgres + Auth + RLS + realtime publication migr 0014)
 - **Anthropic SDK** + **Claude Sonnet 4.6** com prompt caching
 - **Remotion** vendored em v1.14+ para render server-side
-- **Self-hosted infra** (vizinhos, opcionais): `inemaimg` (flux2-klein), `inemavox` (TTS edge/chatterbox)
+- **Self-hosted infra** (vizinhos, opcionais): `arckheimg` (flux2-klein), `arckhevox` (TTS edge/chatterbox)
 
 ## Schema (migrações)
 
@@ -170,7 +170,7 @@ pnpm build         # production build
 | v1.12.0 | AI suggester, PDF, bulk-enroll, trocar conta                          |
 | v1.13.0 | Phase D — chat, notificações, math placeholder, render cliente .webm  |
 | v1.14.0 | Remotion Phase 2 — server-side MP4 1080×1920                          |
-| v1.15.0 | Remotion Phase 3 — narração TTS via inemavox edge                     |
+| v1.15.0 | Remotion Phase 3 — narração TTS via arckhevox edge                     |
 | v1.16.0 | Math vertical — tutor socrático funcional                             |
 
 ## Princípios não-negociáveis
@@ -178,7 +178,7 @@ pnpm build         # production build
 - **Mirror principle**: IA espelha esforço do aluno, nunca substitui (`memory/product_principle_mirror.md`)
 - **Mirror no Math**: nunca revelar a resposta, mesmo após N erros (`memory/mirror_principle_math.md`)
 - **Sem dopamina-shortcut**: zero streaks, XP, badges (`memory/design_direction.md`)
-- **HARD RULE infra**: nunca trocar modelo do `inemaimg` — só `flux2-klein` (swap trava o servidor 10+ min)
+- **HARD RULE infra**: nunca trocar modelo do `arckheimg` — só `flux2-klein` (swap trava o servidor 10+ min)
 
 ## Próximos passos
 
@@ -188,4 +188,4 @@ pnpm build         # production build
 - Moderação automática para conteúdo de menores (LGPD)
 - Importação Google Classroom
 
-Mais detalhe em `docs/superpowers/specs/` e na memória do projeto em `~/.claude/projects/-home-nmaldaner-projetos-my-inema/memory/MEMORY.md`.
+Mais detalhe em `docs/superpowers/specs/` e na memória do projeto em `~/.claude/projects/-home-nmaldaner-projetos-my-arckhe/memory/MEMORY.md`.

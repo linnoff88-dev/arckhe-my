@@ -138,7 +138,7 @@
   <div class="grid g3">
     <div class="card"><h3>📖 Andaime Junior</h3><p>Ateliê de livros ilustrados pra crianças (~10 anos). Personagens, objetos, cenas e capa gerados via <code>flux2-klein</code> self-hosted, publicados no mural da turma e no mural global.</p></div>
     <div class="card"><h3>➗ Andaime Math</h3><p>Tutor socrático de matemática. O aluno envia a tentativa, a IA devolve uma pergunta de retomada — nunca a resposta, mesmo depois de múltiplos erros.</p></div>
-    <div class="card"><h3>🎬 Filmes</h3><p>O storybook do Junior é renderizado server-side em MP4 1080×1920 via Remotion, com narração TTS via <code>inemavox</code> (engine edge).</p></div>
+    <div class="card"><h3>🎬 Filmes</h3><p>O storybook do Junior é renderizado server-side em MP4 1080×1920 via Remotion, com narração TTS via <code>arckhevox</code> (engine edge).</p></div>
   </div>
 </div></section>
 
@@ -174,8 +174,8 @@
 <span class="k">ANTHROPIC_API_KEY</span>=<span class="s">sk-ant-...</span></pre></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>inemaimg (opcional, :8000)</h3><p>Geração de imagem via <code>flux2-klein</code> self-hosted, usada pelo Andaime Junior (personagens, objetos, cenas, capa). Sem ele, essa vertical não gera imagens.</p></div>
-    <div class="card"><h3>inemavox (opcional, :8010)</h3><p>TTS + áudio self-hosted, usado na narração dos Filmes (engine edge). Sem ele, o render de MP4 fica sem narração.</p></div>
+    <div class="card"><h3>arckheimg (opcional, :8000)</h3><p>Geração de imagem via <code>flux2-klein</code> self-hosted, usada pelo Andaime Junior (personagens, objetos, cenas, capa). Sem ele, essa vertical não gera imagens.</p></div>
+    <div class="card"><h3>arckhevox (opcional, :8010)</h3><p>TTS + áudio self-hosted, usado na narração dos Filmes (engine edge). Sem ele, o render de MP4 fica sem narração.</p></div>
   </div>
 </div></section>
 
@@ -284,14 +284,14 @@
   <div class="wrap">
     <div class="pill">Next.js 16</div><div class="pill">Supabase</div><div class="pill">Claude Sonnet 4.6</div><div class="pill">Remotion</div>
     <p style="margin-top:18px">Andaime · plataforma pedagógica com IA socrática ·
-      <a href="https://github.com/linnoff88-dev/arckhe-my">linnoff88-dev/my-inema</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-my">linnoff88-dev/my-arckhe</a> ·
       <a href="https://arckhe">ARCKHÉ AI</a></p>
   </div>
 </footer>
 
 <script>
   (function(){
-    var KEY='my-inema-theme';
+    var KEY='my-arckhe-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){
