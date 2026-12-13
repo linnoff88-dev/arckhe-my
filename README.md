@@ -1,4 +1,6 @@
 # Andaime
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-my/)
+
 
 **v1.16.0** — Plataforma pedagógica com IA socrática. A IA nunca entrega a resposta pronta: trabalha sobre a produção do aluno, devolve perguntas orientadoras e mantém a responsabilidade cognitiva com o estudante (princípio do espelho).
 
